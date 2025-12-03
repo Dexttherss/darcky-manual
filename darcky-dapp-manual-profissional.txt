@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Darcky DApp PRO FINAL – Manual Profissional</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; color: #333; }
+  h1, h2, h3 { color: #1a1a1a; }
+  h1 { font-size: 28px; margin-bottom: 10px; text-align:center; }
+  h2 { font-size: 22px; margin-top: 25px; border-bottom:1px solid #ccc; padding-bottom:5px; }
+  h3 { font-size: 18px; margin-top: 20px; }
+  code { background: #f4f4f4; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+  pre { background: #f4f4f4; padding: 10px; border-radius: 5px; overflow-x: auto; }
+  .image-container { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+  .image-box { flex: 1 1 45%; display: flex; flex-direction: column; align-items: center; border: 1px solid #ccc; padding: 5px; border-radius:5px; background:#fafafa; }
+  img { max-width: 100%; height: auto; border-radius:5px; }
+  .upload-btn { margin-top:5px; }
+  button { padding: 10px 20px; font-size:16px; margin-top:20px; cursor:pointer; border:none; background:#1a73e8; color:white; border-radius:5px; }
+  button:hover { background:#155ab6; }
+</style>
+</head>
+<body>
+
+<h1>Darcky DApp PRO FINAL – Manual Profissional</h1>
+<p style="text-align:center;"><strong>Versão:</strong> 1.0 | <strong>Rede:</strong> EVM Arc Layer 1</p>
+<p style="text-align:center;"><strong>Objetivo:</strong> Pré-venda, Staking, Launchpad + Painel ADMIN</p>
+
+<hr>
+
+<h2>1️⃣ Preparação Inicial</h2>
+<div class="image-container">
+  <div class="image-box">
+    <img id="img1" src="placeholder.png" alt="Print Preparação Inicial">
+    <input type="file" class="upload-btn" onchange="previewImage(event,'img1')">
+  </div>
+  <div class="image-box">
+    <img id="img1b" src="placeholder.png" alt="Print Preparação Inicial 2">
+    <input type="file" class="upload-btn" onchange="previewImage(event,'img1b')">
+  </div>
+</div>
+
+<h2>2️⃣ Deploy dos Contratos</h2>
+<div class="image-container">
+  <div class="image-box">
+    <img id="img2" src="placeholder.png" alt="Print Deploy Contratos">
+    <input type="file" class="upload-btn" onchange="previewImage(event,'img2')">
+  </div>
+</div>
+<pre>node deploy.js</pre>
+
+<h2>3️⃣ Painel ADMIN</h2>
+<div class="image-container">
+  <div class="image-box">
+    <img id="img3" src="placeholder.png" alt="Print Painel ADMIN">
+    <input type="file" class="upload-btn" onchange="previewImage(event,'img3')">
+  </div>
+  <div class="image-box">
+    <img id="img3b" src="placeholder.png" alt="Print Painel ADMIN 2">
+    <input type="file" class="upload-btn" onchange="previewImage(event,'img3b')">
+  </div>
+</div>
+
+<h2>4️⃣ Dashboard Usuário</h2>
+<div class="image-container">
+  <div class="image-box">
+    <img id="img4" src="placeholder.png" alt="Dashboard Usuário">
+    <input type="file" class="upload-btn" onchange="previewImage(event,'img4')">
+  </div>
+  <div class="image-box">
+    <img id="img4b" src="placeholder.png" alt="Dashboard Usuário 2">
+    <input type="file" class="upload-btn" onchange="previewImage(event,'img4b')">
+  </div>
+</div>
+
+<h2>5️⃣ Fluxogramas de Operação</h2>
+<div class="image-container">
+  <div class="image-box">
+    <img id="img5" src="placeholder.png" alt="Fluxograma DApp">
+    <input type="file" class="upload-btn" onchange="previewImage(event,'img5')">
+  </div>
+</div>
+<pre>
+Usuário → Conecta MetaMask → Painel Usuário
+                    ↘
+                    Stake / Pré-venda
+Admin → Painel Admin → Gerencia whitelist, APY, pré-vendas
+</pre>
+
+<hr>
+<div style="text-align:center;">
+<button onclick="exportPDF()">Exportar PDF</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+function previewImage(event,imgId){
+  const reader = new FileReader();
+  reader.onload=function(){document.getElementById(imgId).src=reader.result;}
+  reader.readAsDataURL(event.target.files[0]);
+}
+function exportPDF(){
+  const element = document.body;
+  html2pdf().from(element).set({margin:0.5, filename:'Darcky_DApp_PRO_FINAL_Profissional.pdf', html2canvas:{scale:2}}).save();
+}
+</script>
+
+</body>
+</html>
